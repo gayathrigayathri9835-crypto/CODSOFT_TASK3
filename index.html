@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ATM Banking System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">🏦</div>
+
+        <h1>ATM Banking System</h1>
+
+        <p class="subtitle">
+            Secure and Simple Banking Experience
+        </p>
+
+        <h2>Login to Your Account</h2>
+
+        <form onsubmit="login(event)">
+
+            <label for="pin">Enter Your PIN</label>
+
+            <input
+                type="password"
+                id="pin"
+                maxlength="4"
+                inputmode="numeric"
+                placeholder="Enter 4-digit PIN"
+                required
+            >
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <p class="footer">
+            © 2026 ATM Banking System
+            <br>
+            Secure Banking Interface
+        </p>
+
+    </div>
+
+    <script>
+
+        function login(event) {
+
+            event.preventDefault();
+
+            const pin = document.getElementById("pin").value;
+            const message = document.getElementById("message");
+
+            if (pin === "1234") {
+
+                message.textContent = "Login Successful!";
+                message.style.color = "green";
+
+                setTimeout(function() {
+
+                    window.location.href = "dashboard.html";
+
+                }, 1000);
+
+            } else {
+
+                message.textContent = "Invalid PIN. Please try again.";
+                message.style.color = "red";
+
+            }
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,238 @@
+```css
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    background: linear-gradient(135deg, #071b3a, #123c69, #176b87);
+}
+
+/* Main Container */
+
+.container {
+    width: 400px;
+    max-width: 100%;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    animation: fadeIn 0.7s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Logo */
+
+.logo {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+/* Headings */
+
+h1 {
+    color: #123c69;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #7b8794;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+h2 {
+    color: #123c69;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+/* Input */
+
+label {
+    display: block;
+    text-align: left;
+    color: #34495e;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dce3eb;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #176bba;
+    box-shadow: 0 0 0 3px rgba(23, 107, 186, 0.12);
+}
+
+/* Buttons */
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #176bba, #123c69);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(18, 60, 105, 0.25);
+    background: linear-gradient(135deg, #123c69, #071b3a);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Messages */
+
+#message {
+    margin-top: 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #176bba;
+}
+
+/* Footer */
+
+.footer {
+    margin-top: 30px;
+    color: #98a3af;
+    font-size: 12px;
+}
+
+/* Dashboard */
+
+.dashboard {
+    width: 520px;
+    max-width: 100%;
+    padding: 35px;
+}
+
+/* Balance Card */
+
+.balance-card {
+    background: linear-gradient(135deg, #123c69, #176bba, #19a7a8);
+    color: white;
+    padding: 30px;
+    border-radius: 16px;
+    margin: 25px 0;
+    box-shadow: 0 10px 25px rgba(18, 60, 105, 0.2);
+    text-align: left;
+}
+
+.balance-card p {
+    font-size: 15px;
+    margin-bottom: 12px;
+    color: #e5f4ff;
+}
+
+.balance-card h2 {
+    color: white;
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+/* Dashboard Menu */
+
+.dashboard-menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.dashboard-menu button {
+    min-height: 58px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* Logout Button */
+
+.dashboard-menu .logout {
+    background: linear-gradient(135deg, #e05252, #bd3030);
+}
+
+.dashboard-menu .logout:hover {
+    background: linear-gradient(135deg, #bd3030, #8f2020);
+}
+
+/* Transaction History */
+
+#history {
+    margin-top: 25px;
+    text-align: left;
+}
+
+#history h3 {
+    color: #123c69;
+    margin-bottom: 12px;
+    font-size: 19px;
+}
+
+#history p {
+    padding: 13px;
+    background: #f0f5fa;
+    margin-top: 9px;
+    border-radius: 9px;
+    font-size: 13px;
+    color: #34495e;
+    border-left: 4px solid #176bba;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 450px) {
+
+    .container {
+        padding: 25px;
+    }
+
+    .dashboard-menu {
+        grid-template-columns: 1fr;
+    }
+
+    .balance-card h2 {
+        font-size: 28px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
+```
