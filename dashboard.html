@@ -1,0 +1,270 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container dashboard">
+
+        <div class="logo">🏦</div>
+
+        <h1>ATM Dashboard</h1>
+        <p class="subtitle">Welcome to Your Banking Account</p>
+
+        <div class="balance-card">
+            <p>Available Balance</p>
+            <h2 id="balance">₹5,000.00</h2>
+        </div>
+
+        <div class="dashboard-menu">
+
+            <button onclick="checkBalance()">
+                💰 Check Balance
+            </button>
+
+            <button onclick="depositMoney()">
+                💵 Deposit Money
+            </button>
+
+            <button onclick="withdrawMoney()">
+                🏧 Withdraw Money
+            </button>
+
+            <button onclick="showHistory()">
+                📜 Transaction History
+            </button>
+
+            <button onclick="changePin()">
+                🔑 Change PIN
+            </button>
+
+            <button class="logout" onclick="logout()">
+                🚪 Logout
+            </button>
+
+        </div>
+
+        <div id="message"></div>
+
+        <div id="history"></div>
+
+        <p class="footer">
+            © 2026 ATM Banking System
+        </p>
+
+    </div>
+
+
+    <script>
+
+        // Initial Account Details
+
+        let balance = 5000;
+        let transactions = [];
+        let currentPin = "1234";
+
+
+        // Update Balance
+
+        function updateBalance() {
+
+            document.getElementById("balance").textContent =
+                "₹" + balance.toFixed(2);
+
+        }
+
+
+        // Display Message
+
+        function showMessage(message) {
+
+            document.getElementById("message").textContent = message;
+
+        }
+
+
+        // Check Balance
+
+        function checkBalance() {
+
+            showMessage(
+                "Your current balance is ₹" + balance.toFixed(2)
+            );
+
+        }
+
+
+        // Deposit Money
+
+        function depositMoney() {
+
+            let input = prompt("Enter deposit amount:");
+
+            if (input === null || input.trim() === "") {
+                return;
+            }
+
+            let amount = Number(input);
+
+            if (!Number.isFinite(amount) || amount <= 0) {
+
+                alert("Please enter a valid amount.");
+                return;
+
+            }
+
+            balance = balance + amount;
+
+            transactions.push({
+                type: "Deposit",
+                amount: amount,
+                date: new Date().toLocaleString()
+            });
+
+            updateBalance();
+
+            showMessage("Deposit Successful!");
+
+        }
+
+
+        // Withdraw Money
+
+        function withdrawMoney() {
+
+            let input = prompt("Enter withdrawal amount:");
+
+            if (input === null || input.trim() === "") {
+                return;
+            }
+
+            let amount = Number(input);
+
+            if (!Number.isFinite(amount) || amount <= 0) {
+
+                alert("Please enter a valid amount.");
+                return;
+
+            }
+
+            if (amount > balance) {
+
+                alert("Insufficient Balance!");
+                return;
+
+            }
+
+            balance = balance - amount;
+
+            transactions.push({
+                type: "Withdrawal",
+                amount: amount,
+                date: new Date().toLocaleString()
+            });
+
+            updateBalance();
+
+            showMessage("Withdrawal Successful!");
+
+        }
+
+
+        // Transaction History
+
+        function showHistory() {
+
+            let history = document.getElementById("history");
+
+            history.innerHTML = "";
+
+            if (transactions.length === 0) {
+
+                history.textContent = "No transactions available.";
+
+                return;
+
+            }
+
+            let heading = document.createElement("h3");
+
+            heading.textContent = "Transaction History";
+
+            history.appendChild(heading);
+
+
+            transactions.forEach(function(transaction, index) {
+
+                let item = document.createElement("p");
+
+                item.textContent =
+                    (index + 1) + ". " +
+                    transaction.type +
+                    " : ₹" + transaction.amount.toFixed(2) +
+                    " | " + transaction.date;
+
+                history.appendChild(item);
+
+            });
+
+        }
+
+
+        // Change PIN
+
+        function changePin() {
+
+            let oldPin = prompt("Enter your current PIN:");
+
+            if (oldPin === null) {
+                return;
+            }
+
+            if (oldPin !== currentPin) {
+
+                alert("Incorrect PIN!");
+
+                return;
+
+            }
+
+            let newPin = prompt("Enter your new 4-digit PIN:");
+
+            if (newPin === null) {
+                return;
+            }
+
+            if (!/^\d{4}$/.test(newPin)) {
+
+                alert("PIN must contain exactly 4 digits.");
+
+                return;
+
+            }
+
+            currentPin = newPin;
+
+            showMessage("PIN Changed Successfully!");
+
+        }
+
+
+        // Logout
+
+        function logout() {
+
+            alert("Logged Out Successfully!");
+
+            window.location.href = "index.html";
+
+        }
+
+    </script>
+
+</body>
+</html>
